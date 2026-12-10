@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+
+{% block title %}Projetos{% endblock %}
+
+{% block content %}
+    <header class="topo">
+        <span class="sobretitulo">Mostra de Projetos 2026</span>
+        <h1>Projetos inscritos</h1>
+        <p class="descricao">Conheça os projetos desenvolvidos pelos estudantes do campus. Para inscrever o seu projeto, entre com a sua conta.</p>
+    </header>
+
+    <!--
+        Desafio: projetos vistos recentemente por este visitante.
+        Exibir este bloco somente quando houver projetos vistos.
+    <p class="vistos">
+        <strong>Vistos recentemente:</strong>
+        <a href="#">Título do projeto</a>
+        <a href="#">Título do projeto</a>
+    </p>
+    -->
+
+    <div class="grade">
+        {% for projeto in projetos %}
+            <article class="card">
+                <!--
+                    Banner do projeto: exibir a imagem cadastrada (com o título no alt).
+                    Quando o projeto não tiver banner, manter o bloco abaixo.
+                -->
+                <div class="banner sem-imagem">Projeto sem banner</div>
+
+                <h3>{{ projeto.titulo }}</h3>
+                <dl>
+                    <dt>Área</dt>
+                    <dd>{{ projeto.get_area_display }}</dd>
+                    <dt>Orientador</dt>
+                    <dd>{{ projeto.orientador }}</dd>
+                    <dt>Integrantes</dt>
+                    <dd>{{ projeto.integrantes.count }}</dd>
+                </dl>
+                <a class="link" href="{% url 'projetos:detalhe' projeto.pk %}">Ver projeto</a>
+            </article>
+        {% empty %}
+            <p class="aviso">Nenhum projeto inscrito até o momento.</p>
+        {% endfor %}
+    </div>
+{% endblock %}

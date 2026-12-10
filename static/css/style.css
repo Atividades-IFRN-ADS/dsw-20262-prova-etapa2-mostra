@@ -1,0 +1,775 @@
+/* SGMostra · Mostra de Projetos 2026 · IFRN Campus Pau dos Ferros
+   Cores inspiradas na identidade visual dos Institutos Federais (verde #2F9E41 e vermelho #C8191E). */
+
+:root {
+    --fundo: #f4f7f4;
+    --superficie: #ffffff;
+    --texto: #0f172a;
+    --texto-suave: #64748b;
+    --linha: #e2e8f0;
+    --linha-forte: #cbd5e1;
+
+    /* Cores institucionais dos Institutos Federais */
+    --destaque: #2f9e41;
+    --destaque-escuro: #237a32;
+    --destaque-claro: #e9f6eb;
+    --destaque-profundo: #19542a;
+    --vermelho-if: #c8191e;
+
+    --erro: #c8191e;
+    --erro-claro: #fdf0f0;
+
+    --raio: 14px;
+    --raio-pequeno: 10px;
+    --sombra: 0 1px 2px rgba(15, 23, 42, 0.04), 0 4px 16px rgba(15, 23, 42, 0.06);
+    --sombra-forte: 0 2px 4px rgba(15, 23, 42, 0.06), 0 16px 40px rgba(15, 23, 42, 0.12);
+
+    --fonte: "Open Sans", system-ui, -apple-system, "Segoe UI", Roboto, Ubuntu, "Helvetica Neue", Arial, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background:
+        radial-gradient(1200px 380px at 0% 0%, #dff0e2 0%, transparent 60%),
+        var(--fundo);
+    background-repeat: no-repeat;
+    color: var(--texto);
+    font-family: var(--fonte);
+    font-size: 1rem;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+}
+
+a {
+    color: inherit;
+}
+
+ul {
+    list-style: none;
+}
+
+h1,
+h2,
+h3 {
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+}
+
+.conteudo {
+    width: 100%;
+    max-width: 1160px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+/* ---------- Cabeçalho ---------- */
+
+.cabecalho {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: var(--destaque);
+    color: #ffffff;
+    border-bottom: 4px solid var(--destaque-profundo);
+    box-shadow: 0 2px 12px rgba(25, 84, 42, 0.25);
+}
+
+.cabecalho .conteudo {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    min-height: 68px;
+}
+
+.marca {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+}
+
+.marca strong {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.15rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+}
+
+/* Mosaico inspirado na marca dos Institutos Federais: círculo vermelho + quadrados */
+.marca strong::before {
+    content: "";
+    flex: none;
+    width: 25px;
+    height: 34px;
+    background:
+        radial-gradient(circle at 3.5px 3.5px, var(--vermelho-if) 3.4px, transparent 3.8px) 0 0 / 7px 7px no-repeat,
+        linear-gradient(#fff, #fff) 9px 0 / 7px 7px no-repeat,
+        linear-gradient(#fff, #fff) 18px 0 / 7px 7px no-repeat,
+        linear-gradient(#fff, #fff) 0 9px / 7px 7px no-repeat,
+        linear-gradient(#fff, #fff) 9px 9px / 7px 7px no-repeat,
+        linear-gradient(#fff, #fff) 0 18px / 7px 7px no-repeat,
+        linear-gradient(#fff, #fff) 9px 18px / 7px 7px no-repeat,
+        linear-gradient(#fff, #fff) 18px 18px / 7px 7px no-repeat,
+        linear-gradient(#fff, #fff) 0 27px / 7px 7px no-repeat,
+        linear-gradient(#fff, #fff) 9px 27px / 7px 7px no-repeat;
+}
+
+.marca span {
+    padding-left: 12px;
+    border-left: 1px solid rgba(255, 255, 255, 0.35);
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 0.8rem;
+}
+
+.cabecalho nav.menu {
+    margin-left: auto;
+}
+
+.menu ul {
+    display: flex;
+    gap: 4px;
+}
+
+.menu a {
+    display: block;
+    padding: 8px 12px;
+    border-radius: 6px;
+    color: #ffffff;
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background 0.15s;
+}
+
+.menu a:hover {
+    background: rgba(255, 255, 255, 0.16);
+}
+
+/* ---------- Usuário no cabeçalho ---------- */
+
+.usuario {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-left: 20px;
+    border-left: 1px solid rgba(255, 255, 255, 0.35);
+    font-size: 0.9rem;
+}
+
+.usuario form {
+    display: inline;
+}
+
+.usuario a:not(.botao) {
+    color: #ffffff;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.usuario a:not(.botao):hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+/* Botões sobre o cabeçalho verde */
+.cabecalho .botao {
+    background: #ffffff;
+    color: var(--destaque-profundo);
+    box-shadow: none;
+}
+
+.cabecalho .botao:hover {
+    background: var(--destaque-claro);
+}
+
+.cabecalho .botao.secundario {
+    background: transparent;
+    color: #ffffff;
+    border-color: rgba(255, 255, 255, 0.7);
+}
+
+.cabecalho .botao.secundario:hover {
+    background: rgba(255, 255, 255, 0.16);
+}
+
+/* ---------- Botões ---------- */
+
+.botao {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 9px 18px;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    background: var(--destaque);
+    color: #ffffff;
+    font: inherit;
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    box-shadow: 0 1px 2px rgba(35, 122, 50, 0.3), 0 4px 12px rgba(35, 122, 50, 0.18);
+    transition: background 0.15s, transform 0.15s, box-shadow 0.15s;
+}
+
+.botao:hover {
+    background: var(--destaque-escuro);
+    transform: translateY(-1px);
+}
+
+.botao.secundario {
+    background: var(--superficie);
+    color: var(--texto);
+    border-color: var(--linha-forte);
+    box-shadow: none;
+}
+
+.botao.secundario:hover {
+    background: var(--fundo);
+}
+
+.botao.perigo {
+    background: var(--erro);
+    box-shadow: 0 1px 2px rgba(200, 25, 30, 0.3), 0 4px 12px rgba(200, 25, 30, 0.18);
+}
+
+.botao.perigo:hover {
+    background: #a51418;
+}
+
+.acoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 28px;
+}
+
+/* ---------- Área principal ---------- */
+
+main.conteudo {
+    flex: 1;
+    padding-top: 48px;
+    padding-bottom: 72px;
+}
+
+.topo {
+    margin-bottom: 36px;
+    padding-left: 20px;
+    border-left: 5px solid var(--destaque);
+}
+
+.sobretitulo {
+    display: inline-block;
+    margin-bottom: 14px;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: var(--destaque-claro);
+    color: var(--destaque);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+}
+
+h1 {
+    font-size: clamp(2rem, 5vw, 3rem);
+    font-weight: 800;
+    letter-spacing: -0.035em;
+}
+
+.descricao {
+    max-width: 62ch;
+    margin-top: 12px;
+    color: var(--texto-suave);
+    font-size: 1.05rem;
+}
+
+h2 {
+    margin: 48px 0 16px;
+    color: var(--destaque-profundo);
+    font-size: 1.35rem;
+}
+
+.trilha {
+    margin-bottom: 20px;
+    color: var(--texto-suave);
+    font-size: 0.875rem;
+}
+
+.trilha a {
+    color: var(--destaque);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.trilha a:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.aviso {
+    padding: 40px 20px;
+    border: 1px dashed var(--linha-forte);
+    border-radius: var(--raio);
+    color: var(--texto-suave);
+    text-align: center;
+}
+
+.resumo {
+    max-width: 75ch;
+    padding: 24px 28px;
+    border: 1px solid var(--linha);
+    border-radius: var(--raio);
+    background: var(--superficie);
+    box-shadow: var(--sombra);
+    white-space: pre-line;
+}
+
+/* ---------- Cards de projeto ---------- */
+
+.grade {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 24px;
+}
+
+.grade > .aviso {
+    grid-column: 1 / -1;
+}
+
+.card {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 12px 12px 18px;
+    border: 1px solid var(--linha);
+    border-radius: calc(var(--raio) + 4px);
+    background: var(--superficie);
+    box-shadow: var(--sombra);
+    transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+    border-color: #a7d7af;
+    box-shadow: var(--sombra-forte);
+}
+
+.card h3 {
+    padding: 0 6px;
+    font-size: 1.15rem;
+}
+
+.card dl {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 6px 12px;
+    padding: 0 6px;
+    font-size: 0.875rem;
+}
+
+.card dt {
+    color: var(--texto-suave);
+}
+
+.card dd {
+    font-weight: 500;
+    text-align: right;
+}
+
+.card .link {
+    margin: auto 6px 0;
+    padding-top: 14px;
+    border-top: 1px solid var(--linha);
+    color: var(--destaque);
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.card .link::after {
+    content: " →";
+    display: inline-block;
+    transition: transform 0.15s;
+}
+
+.card .link:hover::after {
+    transform: translateX(4px);
+}
+
+/* ---------- Banner (imagem do projeto) ---------- */
+
+.banner {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border-radius: var(--raio-pequeno);
+    background:
+        repeating-linear-gradient(45deg, transparent 0 12px, rgba(47, 158, 65, 0.05) 12px 24px),
+        var(--destaque-claro);
+}
+
+.banner.sem-imagem {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #6fb67b;
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+
+.detalhe-banner {
+    max-width: 720px;
+    margin-bottom: 32px;
+}
+
+.detalhe-banner .banner {
+    border-radius: var(--raio);
+    box-shadow: var(--sombra-forte);
+}
+
+/* ---------- Números em destaque ---------- */
+
+.numeros {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+}
+
+.numeros div {
+    padding: 18px 20px;
+    border: 1px solid var(--linha);
+    border-radius: var(--raio);
+    background: var(--superficie);
+    box-shadow: var(--sombra);
+}
+
+.numeros dt {
+    color: var(--texto-suave);
+    font-size: 0.8rem;
+    font-weight: 500;
+}
+
+.numeros dd {
+    margin-top: 4px;
+    font-size: 1.6rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+}
+
+.numeros.ficha dd {
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: normal;
+    line-height: 1.4;
+}
+
+/* ---------- Tabelas ---------- */
+
+.tabela {
+    overflow-x: auto;
+    border: 1px solid var(--linha);
+    border-radius: var(--raio);
+    background: var(--superficie);
+    box-shadow: var(--sombra);
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.95rem;
+    font-variant-numeric: tabular-nums;
+}
+
+th,
+td {
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--linha);
+    text-align: left;
+    vertical-align: top;
+}
+
+tbody tr:last-child td {
+    border-bottom: none;
+}
+
+th {
+    background: #f8fafc;
+    color: var(--texto-suave);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+tbody tr:hover {
+    background: #f7fbf7;
+}
+
+td.vazio {
+    padding: 32px 16px;
+    color: var(--texto-suave);
+    text-align: center;
+}
+
+/* ---------- Formulários ---------- */
+
+.formulario {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    max-width: 760px;
+    padding: 32px;
+    border: 1px solid var(--linha);
+    border-radius: calc(var(--raio) + 4px);
+    background: var(--superficie);
+    box-shadow: var(--sombra);
+}
+
+.formulario h2 {
+    margin: 12px 0 0;
+}
+
+.formulario .tabela {
+    box-shadow: none;
+}
+
+.formulario .acoes {
+    margin-top: 8px;
+}
+
+.campo,
+.formulario > div:not(.acoes):not(.tabela):not(.erros-gerais) {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.campo label,
+.formulario > div > label {
+    color: var(--texto);
+    font-size: 0.875rem;
+    font-weight: 600;
+}
+
+.formulario input[type="text"],
+.formulario input[type="password"],
+.formulario input[type="email"],
+.formulario input[type="file"],
+.formulario select,
+.formulario textarea {
+    width: 100%;
+    padding: 10px 14px;
+    border: 1px solid var(--linha-forte);
+    border-radius: var(--raio-pequeno);
+    background: var(--superficie);
+    color: var(--texto);
+    font: inherit;
+    transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.formulario input[type="file"] {
+    padding: 8px;
+    background: #f8fafc;
+}
+
+.formulario input[type="file"]::file-selector-button {
+    margin-right: 12px;
+    padding: 6px 14px;
+    border: none;
+    border-radius: 999px;
+    background: var(--destaque-claro);
+    color: var(--destaque);
+    font: inherit;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.formulario textarea {
+    min-height: 150px;
+    resize: vertical;
+}
+
+.formulario input:focus,
+.formulario select:focus,
+.formulario textarea:focus {
+    outline: none;
+    border-color: var(--destaque);
+    box-shadow: 0 0 0 4px rgba(47, 158, 65, 0.2);
+}
+
+.formulario input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    margin-top: 10px;
+    accent-color: var(--destaque);
+}
+
+.formulario table input[type="text"] {
+    padding: 8px 12px;
+}
+
+.formulario td {
+    padding: 10px 12px;
+}
+
+.helptext,
+.formulario .helptext {
+    color: var(--texto-suave);
+    font-size: 0.8rem;
+}
+
+.formulario .helptext ul {
+    margin-top: 4px;
+    padding-left: 18px;
+    list-style: disc;
+}
+
+.errorlist {
+    padding: 10px 14px;
+    border: 1px solid #fecaca;
+    border-radius: var(--raio-pequeno);
+    background: var(--erro-claro);
+    color: var(--erro);
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+
+.erros-gerais {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.erros-gerais:empty {
+    display: none;
+}
+
+/* ---------- Vistos recentemente (Desafio) ---------- */
+
+.vistos {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 32px;
+    padding: 14px 18px;
+    border: 1px solid var(--linha);
+    border-radius: var(--raio);
+    background: var(--superficie);
+    box-shadow: var(--sombra);
+    font-size: 0.9rem;
+}
+
+.vistos strong {
+    margin-right: 4px;
+    color: var(--texto-suave);
+    font-weight: 600;
+}
+
+.vistos a {
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: var(--destaque-claro);
+    color: var(--destaque);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.vistos a:hover {
+    background: #d6eedb;
+}
+
+/* ---------- Rodapé ---------- */
+
+.rodape {
+    border-top: 4px solid var(--destaque);
+    background: var(--destaque-profundo);
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 0.85rem;
+}
+
+.rodape .conteudo {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px;
+    padding-top: 24px;
+    padding-bottom: 24px;
+}
+
+/* ---------- Telas pequenas ---------- */
+
+.menu a,
+.botao,
+.usuario > *,
+.marca strong,
+.marca span {
+    white-space: nowrap;
+}
+
+@media (max-width: 1280px) {
+    .marca span {
+        display: none;
+    }
+}
+
+@media (max-width: 860px) {
+    .cabecalho .conteudo {
+        flex-wrap: wrap;
+        gap: 8px 16px;
+        padding-top: 12px;
+        padding-bottom: 12px;
+    }
+
+    .marca span {
+        display: none;
+    }
+
+    .cabecalho nav.menu {
+        order: 3;
+        width: 100%;
+        margin-left: 0;
+        overflow-x: auto;
+    }
+
+    .usuario {
+        margin-left: auto;
+        padding-left: 0;
+        border-left: none;
+    }
+}
+
+@media (max-width: 640px) {
+    main.conteudo {
+        padding-top: 32px;
+    }
+
+    .formulario {
+        padding: 20px;
+    }
+}

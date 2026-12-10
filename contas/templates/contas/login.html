@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+
+{% block title %}Entrar{% endblock %}
+
+{% block content %}
+    <header class="topo">
+        <span class="sobretitulo">Acesso</span>
+        <h1>Entrar</h1>
+        <p class="descricao">Entre com a sua conta para inscrever e gerenciar os seus projetos.</p>
+    </header>
+
+    <form class="formulario" method="post">
+        {{ form.as_div }}
+        <input type="hidden" name="next" value="{{ next }}">
+        <div class="acoes">
+            <button class="botao" type="submit">Entrar</button>
+        </div>
+    </form>
+
+    <!-- Leva à página de cadastro de usuário -->
+    <p class="trilha" style="margin-top: 24px;">Não tem conta? <a href="#">Cadastre-se</a></p>
+{% endblock %}

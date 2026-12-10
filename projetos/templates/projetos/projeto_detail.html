@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ projeto.titulo }}{% endblock %}
+
+{% block content %}
+    <nav class="trilha"><a href="{% url 'projetos:index' %}">Projetos</a> / {{ projeto.titulo }}</nav>
+
+    <header class="topo">
+        <span class="sobretitulo">{{ projeto.get_area_display }}</span>
+        <h1>{{ projeto.titulo }}</h1>
+        <p class="descricao">Cadastrado por {{ projeto.autor|default:"—" }} em {{ projeto.criado_em|date:"d/m/Y" }}</p>
+    </header>
+
+    <!--
+        Banner do projeto: exibir a imagem cadastrada (com o título no alt),
+        dentro de <div class="detalhe-banner">, SOMENTE se o projeto tiver banner.
+        A imagem deve usar a classe "banner".
+    -->
+
+    <dl class="numeros ficha">
+        <div>
+            <dt>Orientador</dt>
+            <dd>{{ projeto.orientador }}</dd>
+        </div>
+        <div>
+            <dt>Coorientador</dt>
+            <dd>{{ projeto.coorientador|default:"Não possui" }}</dd>
+        </div>
+        <div>
+            <dt>Integrantes</dt>
+            <dd>{{ projeto.integrantes.count }}</dd>
+        </div>
+    </dl>
+
+    <h2>Resumo</h2>
+    <p class="resumo">{{ projeto.resumo }}</p>
+
+    <h2>Integrantes</h2>
+    <div class="tabela">
+        <table>
+            <thead>
+                <tr>
+                    <th>Nome</th>
+                    <th>Matrícula</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for integrante in projeto.integrantes.all %}
+                    <tr>
+                        <td>{{ integrante.nome }}</td>
+                        <td>{{ integrante.matricula }}</td>
+                    </tr>
+                {% empty %}
+                    <tr><td class="vazio" colspan="2">Nenhum integrante cadastrado.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Os botões Editar e Excluir só devem aparecer para o autor do projeto -->
+    <div class="acoes">
+        <a class="botao" href="#">Editar</a>
+        <a class="botao perigo" href="#">Excluir</a>
+    </div>
+{% endblock %}

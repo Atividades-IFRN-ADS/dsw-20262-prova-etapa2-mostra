@@ -1,0 +1,86 @@
+{% extends 'base.html' %}
+
+{% block title %}{% if object %}Editar projeto{% else %}Novo projeto{% endif %}{% endblock %}
+
+{% block content %}
+    <nav class="trilha"><a href="{% url 'projetos:index' %}">Projetos</a> / {% if object %}{{ object.titulo }}{% else %}Novo projeto{% endif %}</nav>
+
+    <header class="topo">
+        <span class="sobretitulo">Inscrição</span>
+        <h1>{% if object %}Editar projeto{% else %}Novo projeto{% endif %}</h1>
+        <p class="descricao">Preencha os dados do projeto e informe os integrantes da equipe.</p>
+    </header>
+
+    <form class="formulario" method="post">
+
+        <!-- Erros gerais: do formulário do projeto e do conjunto de integrantes -->
+        <div class="erros-gerais">
+        </div>
+
+        <div class="campo">
+            {{ form.titulo.label_tag }}
+            {{ form.titulo }}
+            {{ form.titulo.errors }}
+        </div>
+
+        <div class="campo">
+            {{ form.resumo.label_tag }}
+            {{ form.resumo }}
+            {{ form.resumo.errors }}
+        </div>
+
+        <div class="campo">
+            {{ form.area.label_tag }}
+            {{ form.area }}
+            {{ form.area.errors }}
+        </div>
+
+        <div class="campo">
+            {{ form.orientador.label_tag }}
+            {{ form.orientador }}
+            {{ form.orientador.errors }}
+        </div>
+
+        <div class="campo">
+            {{ form.coorientador.label_tag }}
+            {{ form.coorientador }}
+            {{ form.coorientador.errors }}
+        </div>
+
+        <!-- Campo do banner (imagem do projeto), com os seus erros -->
+
+        <h2>Integrantes</h2>
+        <div class="tabela">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Nome</th>
+                        <th>Matrícula</th>
+                        <th>Remover</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for f in formset %}
+                        <tr>
+                            <td>
+                                {{ f.id }}
+                                {{ f.nome }}
+                                {{ f.nome.errors }}
+                            </td>
+                            <td>
+                                {{ f.matricula }}
+                                {{ f.matricula.errors }}
+                            </td>
+                            <td>{{ f.DELETE }}</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <div class="acoes">
+            <button class="botao" type="submit">Salvar</button>
+            <a class="botao secundario" href="{% url 'projetos:index' %}">Cancelar</a>
+        </div>
+    </form>
+{% endblock %}

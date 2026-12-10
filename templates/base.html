@@ -1,0 +1,53 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <title>{% block title %}{% endblock %} | SGMostra</title>
+</head>
+<body>
+    <header class="cabecalho">
+        <div class="conteudo">
+            <a class="marca" href="{% url 'projetos:index' %}">
+                <strong>SGMostra</strong>
+                <span>Mostra de Projetos 2026 · IFRN Campus Pau dos Ferros</span>
+            </a>
+            <nav class="menu">
+                <ul>
+                    <li><a href="{% url 'projetos:index' %}">Projetos</a></li>
+                    <!-- Leva à página de cadastro de projeto -->
+                    <li><a href="#">Novo projeto</a></li>
+                    <li><a href="{% url 'admin:index' %}">Administração</a></li>
+                </ul>
+            </nav>
+
+            <!--
+                Área do usuário: exibir SOMENTE UM dos dois estados abaixo,
+                de acordo com a situação de quem está acessando.
+            -->
+            <div class="usuario">
+                <!-- Estado 1: visitante (não fez login) -->
+                <a href="#">Entrar</a>
+                <a class="botao" href="#">Cadastre-se</a>
+
+                <!-- Estado 2: usuário logado -->
+                <span>Olá, <strong>nome do usuário</strong></span>
+                <button class="botao secundario" type="submit">Sair</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="conteudo">
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="rodape">
+        <div class="conteudo">
+            <p>SGMostra · Desenvolvimento de Sistemas Web</p>
+            <p>IFRN Campus Pau dos Ferros · 2026</p>
+        </div>
+    </footer>
+</body>
+</html>
