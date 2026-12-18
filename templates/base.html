@@ -17,29 +17,34 @@
             <nav class="menu">
                 <ul>
                     <li><a href="{% url 'projetos:index' %}">Projetos</a></li>
-                    <!-- Leva à página de cadastro de projeto -->
-                    <li><a href="#">Novo projeto</a></li>
+                    <li><a href="{% url 'projetos:criar' %}">Novo projeto</a></li>
                     <li><a href="{% url 'admin:index' %}">Administração</a></li>
                 </ul>
             </nav>
 
-            <!--
-                Área do usuário: exibir SOMENTE UM dos dois estados abaixo,
-                de acordo com a situação de quem está acessando.
-            -->
             <div class="usuario">
-                <!-- Estado 1: visitante (não fez login) -->
-                <a href="#">Entrar</a>
-                <a class="botao" href="#">Cadastre-se</a>
-
-                <!-- Estado 2: usuário logado -->
-                <span>Olá, <strong>nome do usuário</strong></span>
-                <button class="botao secundario" type="submit">Sair</button>
+                {% if user.is_authenticated %}
+                    <span>Olá, <strong>{{ user.get_username }}</strong></span>
+                    <form action="{% url 'contas:logout' %}" method="post">
+                        {% csrf_token %}
+                        <button class="botao secundario" type="submit">Sair</button>
+                    </form>
+                {% else %}
+                    <a href="{% url 'contas:login' %}">Entrar</a>
+                    <a class="botao" href="{% url 'contas:cadastro' %}">Cadastre-se</a>
+                {% endif %}
             </div>
         </div>
     </header>
 
     <main class="conteudo">
+        {% if messages %}
+            <div class="mensagens">
+                {% for message in messages %}
+                    <p class="mensagem {{ message.tags }}">{{ message }}</p>
+                {% endfor %}
+            </div>
+        {% endif %}
         {% block content %}{% endblock %}
     </main>
 

@@ -12,6 +12,7 @@
     </header>
 
     <form method="post">
+        {% csrf_token %}
         <div class="acoes">
             <button class="botao perigo" type="submit">Confirmar exclusão</button>
             <a class="botao secundario" href="{% url 'projetos:detalhe' object.pk %}">Cancelar</a>

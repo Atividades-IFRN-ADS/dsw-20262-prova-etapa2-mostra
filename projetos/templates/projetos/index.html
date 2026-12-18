@@ -9,24 +9,23 @@
         <p class="descricao">Conheça os projetos desenvolvidos pelos estudantes do campus. Para inscrever o seu projeto, entre com a sua conta.</p>
     </header>
 
-    <!--
-        Desafio: projetos vistos recentemente por este visitante.
-        Exibir este bloco somente quando houver projetos vistos.
-    <p class="vistos">
-        <strong>Vistos recentemente:</strong>
-        <a href="#">Título do projeto</a>
-        <a href="#">Título do projeto</a>
-    </p>
-    -->
+    {% if recentes %}
+        <p class="vistos">
+            <strong>Vistos recentemente:</strong>
+            {% for recente in recentes %}
+                <a href="{% url 'projetos:detalhe' recente.pk %}">{{ recente.titulo }}</a>
+            {% endfor %}
+        </p>
+    {% endif %}
 
     <div class="grade">
         {% for projeto in projetos %}
             <article class="card">
-                <!--
-                    Banner do projeto: exibir a imagem cadastrada (com o título no alt).
-                    Quando o projeto não tiver banner, manter o bloco abaixo.
-                -->
-                <div class="banner sem-imagem">Projeto sem banner</div>
+                {% if projeto.banner %}
+                    <img class="banner" src="{{ projeto.banner.url }}" alt="{{ projeto.titulo }}">
+                {% else %}
+                    <div class="banner sem-imagem">Projeto sem banner</div>
+                {% endif %}
 
                 <h3>{{ projeto.titulo }}</h3>
                 <dl>
